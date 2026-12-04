@@ -1,4 +1,4 @@
-import{C as ee,L as ZO,b as Ic,N as b3,O as E4,Q as QO,T as eF,U as JE,V as tF,W as nF,J as sF,X as iF,Y as rF,Z as aF,E as ZE,_ as oF,$ as lF}from"./main-Dan4oIcg.js";/**
+import{C as ee,L as ZO,b as Ic,N as b3,O as E4,Q as QO,T as eF,U as JE,V as tF,W as nF,J as sF,X as iF,Y as rF,Z as aF,E as ZE,_ as oF,$ as lF}from"./main-K5D7yaLJ.js";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -8561,15 +8561,20 @@ poses:
 #   drums      { low, high, accent }: a drum each (src/audio/musicKit.ts: kick taiko snare hat mo framedrum bronze gong
 #              handdrum swell subpulse clack boom, or none); pan { low, high, accent }: -1 left .. 1 right
 #   heartbeat  tension's soft drum on beats 1 and 5 (default: the low drum); cadence: the won cadence's last hit
-#   bass       pluck | saw | sub | none, and bassline: 8 tokens a bar, semitones over the chord root, . a rest
+#   fightSub   1 | 2 | 4: fight steps per score step (WG-139.7). 2 (the default) runs the patterns, bassline and lead
+#              in double time, 16 steps a bar; 1 is the score's own 8 a bar (an old 8-step file's speed: under 2 an
+#              8-long lane just loops twice a bar). A region inherits it from default: with the rest of the kit.
+#   bass       pluck | saw | sub | none, and bassline: fight steps (8 × fightSub a bar), semitones over the chord root,
+#              . a rest; a multiple of 8 long, looped
 #   drone      reed | fifth | none: tension's drone on the chord root
 #   lead       danbau | bell | sinebell | martial | none: fight-high's ostinato; leadDensity 0..1;
 #              leadInFight 0..1: the lead in an ordinary fight too, quieter, at leadDensity × this (0: fight-high only);
 #              leadWalk (false: one note repeated); leadAtNight (by default the night drops the lead)
 #   (small speakers: laptops and tablets barely play under ~200 Hz, so a kit needs voices above it: the frame drum's
 #    body and slap, the mõ, the pluck's string, the upper reed and the lead are what's heard there. WG-139.6)
-#   patterns   the fight's drum patterns (1..8, one picked per fight): per lane 8 steps a bar (8, 16, 32 or 64 long),
-#              x a hit, o a soft hit, . a rest
+#   patterns   the fight's drum patterns (1..8, one picked per fight): per lane fight steps, 16 a bar at fightSub 2
+#              (8, 16, 32 or 64 long, looped), x a hit, o a soft hit, . a rest. A driving one: a steady pulse on
+#              high, syncopated lows, a hit on the bar's first step.
 #
 # This file is a small working example: the designer authors R1's kit and the other regions (combat-music.md §8).
 
@@ -8579,6 +8584,7 @@ shared:
   tensionIn: 0.8
   fightIn: 1.8
   fightHigh: 3.5
+  muteScoreInFight: true   # the calm score glides out while a fight plays, back over the after bars (false: thinned)
 
 # weights: a foe the formula (maxHp / 5, 0.3..1.75, × damage) misjudges, by species key. An enemy's own
 #          params.musicWeight wins over this. The Gate Cur has 1.5 hp but hunts hard: alone it should be tension,
@@ -8590,8 +8596,9 @@ default:
   combat:
     cap: on
     drums: { low: framedrum, high: mo, accent: none }
+    fightSub: 2
     bass: pluck
-    bassline: "0 . 7 . 0 12 7 ."
+    bassline: "0 . 0 7 . 0 12 . 0 . 0 7 . 12 7 ."
     drone: reed
     lead: danbau
     leadDensity: 0.45
@@ -8599,17 +8606,19 @@ default:
     leadWalk: true
     leadAtNight: false
     patterns:
-      - { low: "x...o...", high: "..x...x." }
-      - { low: "x..o..x.", high: "o...x..." }
+      - { low: "x..o..x...o.x...", high: "x.o.x.o.x.o.x.o." }
+      - { low: "x...x..ox...x.o.", high: "o.x.o.x.o.x.o.xx" }
 
 regions:
-  # R1 Ashen Plains: thin, lonely, sparse (§5): the wood block, a hollow frame drum, the slide lead
+  # R1 Ashen Plains: thin, lonely, but urgent in a fight (§5): the wood block's steady pulse, a hollow frame drum
+  # syncopated under it, the slide lead
   r1:
     combat:
       drums: { low: framedrum, high: mo }
       patterns:
-        - { low: "x.......o.......", high: "....x.......x.x." }
-        - { low: "x...o...", high: "..x..x.." }
+        - { low: "x..o..x...o.x...x..o..x...x.o.o.", high: "x.o.x.o.x.o.x.o.x.o.x.o.x.o.xxo." }
+        - { low: "x.....x...x..o..", high: "x.oox.o.x.oox.o." }
+        - { low: "x..x..o.x..x.oo.", high: "o.x.o.x.o.x.o.x." }
   # R2 Fallen Capital: the bronze drum, a gong on phrase heads, a martial two-beat ostinato (a sketch for the designer)
   r2:
     combat:
@@ -8617,7 +8626,8 @@ regions:
       bass: saw
       lead: martial
       patterns:
-        - { low: "x...x...", high: "..o...o.", accent: "x..............................." }
+        - { low: "x...x...x..ox...", high: "..o.x..o..o.x.oo",
+            accent: "x..............................................................." }
   # The Misted Sea: off until the final's design decides (§5)
   sea:
     combat:
