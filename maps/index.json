@@ -4,5 +4,11 @@
   "title": "The world",
   "w": 1064,
   "h": 766
+ },
+ {
+  "name": "bandit-stealth-test",
+  "title": "Bandit test: the camp (stealth)",
+  "w": 56,
+  "h": 44
  }
 ]
