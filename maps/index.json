@@ -4,17 +4,5 @@
   "title": "The world",
   "w": 1064,
   "h": 766
- },
- {
-  "name": "bandit-stealth-test",
-  "title": "Bandit test: the camp (stealth)",
-  "w": 56,
-  "h": 44
- },
- {
-  "name": "bandit-grass-test",
-  "title": "Bandit test: the tall grass (four on patrol)",
-  "w": 64,
-  "h": 48
  }
 ]
