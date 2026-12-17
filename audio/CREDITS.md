@@ -83,7 +83,7 @@ The clips in `public/audio/boss/` (WG-157.1): the Ferrywoman's pole through the 
 | `enemy/banditMTaunt1.wav` | `qubodupevillaughter.flac` (0–1.8 s) | https://opengameart.org/content/evil-laughter | CC0 1.0 (as listed on the page, checked 2026-12-05) |
 | `enemy/banditMTaunt2.wav` | `evil_laugh_02_0.ogg` (0–1.8 s) | https://opengameart.org/content/evil-laugh-2 | CC0 1.0 (as listed on the page, checked 2026-12-05) |
 | `enemy/banditFTaunt1.wav` | `maniacal_laughter_pack_1.ogg` (0.12–1.75 s) | https://opengameart.org/content/maniacal-laughter-pack-1 | CC0 1.0 (as listed on the page, checked 2026-12-05) |
-| `enemy/banditFTaunt2.wav` | `maniacal_laughter_pack_1.ogg` (7.52–9.35 s) | https://opengameart.org/content/maniacal-laughter-pack-1 | CC0 1.0 (as listed on the page, checked 2026-12-05) |
+| `enemy/banditFTaunt2.wav` | `maniacal_laughter_pack_1.ogg` (7.52–9.35 s, low-pass 3800 Hz) | https://opengameart.org/content/maniacal-laughter-pack-1 | CC0 1.0 (as listed on the page, checked 2026-12-05) |
 | `boss/ferrySwing1.wav` | `swosh-07.flac` | https://opengameart.org/node/2242 | CC0 1.0 (as listed on the page, checked 2026-12-05) |
 | `boss/ferrySwing2.wav` | `swosh-11.flac` | https://opengameart.org/node/2242 | CC0 1.0 (as listed on the page, checked 2026-12-05) |
 | `boss/ferrySwing3.wav` | `swosh-19.flac` | https://opengameart.org/node/2242 | CC0 1.0 (as listed on the page, checked 2026-12-05) |
